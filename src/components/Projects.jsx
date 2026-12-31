@@ -12,11 +12,6 @@ const displayedRepoNames = [
   'user-activity-tracker',
 ];
 
-const GITHUB_TOKEN = import.meta.env.VITE_GITHUB_TOKEN;
-const authHeaders = GITHUB_TOKEN
-  ? { Authorization: `Bearer ${GITHUB_TOKEN}` }
-  : {};
-
 const Projects = () => {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
   const [githubRepos, setGithubRepos] = useState([]);
@@ -27,12 +22,10 @@ const Projects = () => {
     const fetchRepos = async () => {
       try {
         const res = await fetch(
-          `https://api.github.com/users/${personal.githubUsername}/repos?sort=updated&per_page=100`,
-          { headers: authHeaders }
+          `https://api.github.com/users/${personal.githubUsername}/repos?sort=updated&per_page=100`
         );
         const repos = await res.json();
         if (!Array.isArray(repos)) return;
-
         const displayedRepos = repos
           .filter((repo) => displayedRepoNames.includes(repo.name))
           .sort(
@@ -45,8 +38,7 @@ const Projects = () => {
           displayedRepos.map(async (repo) => {
             try {
               const commitsRes = await fetch(
-                `https://api.github.com/repos/${repo.full_name}/commits?author=${personal.githubUsername}&per_page=1`,
-                { headers: authHeaders }
+                `https://api.github.com/repos/${repo.full_name}/commits?author=${personal.githubUsername}&per_page=1`
               );
               // GitHub returns total count in Link header for paginated results
               const linkHeader = commitsRes.headers.get('link');

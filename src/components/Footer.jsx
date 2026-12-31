@@ -3,28 +3,6 @@ import { motion } from 'framer-motion';
 import { FiGithub, FiLinkedin, FiPhone, FiMail, FiHeart, FiArrowUp, FiActivity } from 'react-icons/fi';
 import portfolioData from '../data/portfolioData';
 
-const GITHUB_TOKEN = import.meta.env.VITE_GITHUB_TOKEN;
-const authHeaders = GITHUB_TOKEN
-  ? { Authorization: `Bearer ${GITHUB_TOKEN}` }
-  : {};
-
-const FOOTER_CONTRIBUTIONS_QUERY = `
-  query($username: String!, $from: DateTime!, $to: DateTime!) {
-    user(login: $username) {
-      contributionsCollection(from: $from, to: $to) {
-        contributionCalendar {
-          weeks {
-            contributionDays {
-              contributionCount
-              date
-            }
-          }
-        }
-      }
-    }
-  }
-`;
-
 const Footer = () => {
   const [githubData, setGithubData] = useState(null);
   const [commitActivity, setCommitActivity] = useState([]);
@@ -32,36 +10,19 @@ const Footer = () => {
 
   useEffect(() => {
     // Fetch GitHub user data
-    fetch(`https://api.github.com/users/${personal.githubUsername}`, {
-      headers: authHeaders,
-    })
+    fetch(`https://api.github.com/users/${personal.githubUsername}`)
       .then((res) => res.json())
       .then((data) => {
         if (data && data.login) setGithubData(data);
       })
       .catch(() => {});
 
-    // Fetch contribution data via GraphQL (includes private repos)
-    if (!GITHUB_TOKEN) return;
-    const to = new Date();
+    // Fetch contribution data through the server-side GitHub proxy
+    const to = new Date().toISOString();
     const from = new Date();
     from.setDate(from.getDate() - 30);
 
-    fetch('https://api.github.com/graphql', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${GITHUB_TOKEN}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        query: FOOTER_CONTRIBUTIONS_QUERY,
-        variables: {
-          username: personal.githubUsername,
-          from: from.toISOString(),
-          to: to.toISOString(),
-        },
-      }),
-    })
+    fetch('/api/contributions?from=' + from.toISOString() + '&to=' + to)
       .then((res) => res.json())
       .then((res) => {
         const weeks = res?.data?.user?.contributionsCollection?.contributionCalendar?.weeks;
@@ -73,7 +34,7 @@ const Footer = () => {
         // Take last 30 days
         setCommitActivity(allDays.slice(-30));
       })
-      .catch(() => {});
+      .catch((error) => console.error('Failed to load GitHub contributions', error));
   }, [personal.githubUsername]);
 
   const getActivityColor = (count) => {

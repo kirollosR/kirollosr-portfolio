@@ -1,69 +1,22 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FiGithub, FiGitCommit, FiGitPullRequest, FiStar, FiCode, FiAlertCircle } from 'react-icons/fi';
+import { FiGithub, FiGitCommit, FiGitPullRequest, FiStar, FiCode } from 'react-icons/fi';
 import portfolioData from '../data/portfolioData';
-
-const GITHUB_TOKEN = import.meta.env.VITE_GITHUB_TOKEN;
-
-const CONTRIBUTIONS_QUERY = `
-  query($username: String!, $from: DateTime!, $to: DateTime!) {
-    user(login: $username) {
-      contributionsCollection(from: $from, to: $to) {
-        totalCommitContributions
-        totalPullRequestContributions
-        totalIssueContributions
-        totalRepositoriesWithContributedCommits
-        contributionCalendar {
-          totalContributions
-          weeks {
-            contributionDays {
-              contributionCount
-              date
-            }
-          }
-        }
-      }
-      publicRepos: repositories(privacy: PUBLIC) {
-        totalCount
-      }
-    }
-  }
-`;
 
 const GithubActivity = () => {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
   const [calendarData, setCalendarData] = useState(null);
   const [summaryStats, setSummaryStats] = useState(null);
   const [contributions, setContributions] = useState([]);
-  const [noToken, setNoToken] = useState(false);
   const { personal } = portfolioData;
 
   useEffect(() => {
-    if (!GITHUB_TOKEN) {
-      setNoToken(true);
-      return;
-    }
-
-    const to = new Date();
+    const to = new Date().toISOString();
     const from = new Date();
     from.setFullYear(from.getFullYear() - 1);
 
-    fetch('https://api.github.com/graphql', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${GITHUB_TOKEN}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        query: CONTRIBUTIONS_QUERY,
-        variables: {
-          username: personal.githubUsername,
-          from: from.toISOString(),
-          to: to.toISOString(),
-        },
-      }),
-    })
+    fetch('/api/contributions?from=' + from.toISOString() + '&to=' + to)
       .then((res) => res.json())
       .then((res) => {
         const collection = res?.data?.user?.contributionsCollection;
@@ -88,7 +41,7 @@ const GithubActivity = () => {
         );
         setContributions(weeks);
       })
-      .catch(() => {});
+      .catch((error) => console.error('Failed to load GitHub contributions', error));
   }, [personal.githubUsername]);
 
   const getActivityColor = (count) => {
@@ -114,22 +67,6 @@ const GithubActivity = () => {
           <span className="function-name">githubAnalytics</span>
           <span className="bracket">{' = {'}</span>
         </motion.div>
-
-        {/* No token warning */}
-        {noToken && (
-          <motion.div
-            className="glass rounded-lg p-4 mb-6 flex items-center gap-3 border-secondary/40"
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : {}}
-          >
-            <FiAlertCircle className="text-secondary flex-shrink-0" size={18} />
-            <span className="font-mono text-sm text-[#94a3b8]">
-              Add <span className="text-secondary">VITE_GITHUB_TOKEN</span> to{' '}
-              <span className="text-primary">.env</span> to display contribution data
-              (including private repos)
-            </span>
-          </motion.div>
-        )}
 
         {/* Stats Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
