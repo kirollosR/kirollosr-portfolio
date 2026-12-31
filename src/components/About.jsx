@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FiCode, FiMapPin, FiAward } from 'react-icons/fi';
+import { FiMapPin, FiAward } from 'react-icons/fi';
 import portfolioData from '../data/portfolioData';
 
 const About = () => {
@@ -49,10 +49,6 @@ const About = () => {
                   <div className="flex items-center gap-3">
                     <FiMapPin className="text-primary flex-shrink-0" />
                     <span className="terminal-output text-sm">{personal.location}</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <FiCode className="text-primary flex-shrink-0" />
-                    <span className="terminal-output text-sm">{personal.title}</span>
                   </div>
                 </div>
               </div>

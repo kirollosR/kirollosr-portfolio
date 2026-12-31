@@ -18,11 +18,11 @@ const skillIconMap = {
   PHP: SiPhp,
   Java: FaJava,
   Scala: SiScala,
-  HTML: SiHtml5,
-  CSS: SiCss,
-  'React.js': SiReact,
+  HTML5: SiHtml5,
+  CSS3: SiCss,
+  React: SiReact,
   'Node.js': SiNodedotjs,
-  'Express.js': SiExpress,
+  Express: SiExpress,
   FastAPI: SiFastapi,
   'Spring Boot': SiSpringboot,
   'REST APIs': TbApi,
@@ -166,11 +166,13 @@ const Skills = () => {
 
   const categoryColors = {
     languages: 'text-primary border-primary/30',
-    webDev: 'text-secondary border-secondary/30',
     backend: 'text-accent border-accent/30',
+    frontend: 'text-secondary border-secondary/30',
     databases: 'text-primary border-primary/30',
     devops: 'text-secondary border-secondary/30',
+    fintech: 'text-primary border-primary/30',
     ai: 'text-accent border-accent/30',
+    spokenLanguages: 'text-secondary border-secondary/30',
   };
 
   return (

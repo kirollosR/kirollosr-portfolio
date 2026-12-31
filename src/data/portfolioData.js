@@ -10,12 +10,12 @@ const portfolioData = {
     subtitle: 'Backend Developer',
     email: 'kirollosrafik93@gmail.com',
     phone: '+20 128 846 4506',
-    location: 'Cairo, Egypt',
+    location: 'Cairo, Egypt · French, English, Arabic',
     github: 'https://github.com/kirollosR',
     githubUsername: 'kirollosR',
-    linkedin: 'https://www.linkedin.com/in/kirollos-rafik-01926323a',
-    resumeFile: '/Kirollos_Rafik_Backend_CV.pdf',
-    bio: `Passionate software engineer with a strong interest in learning and applying new technologies and frameworks. Skilled in problem-solving, writing efficient, high-quality code, and contributing to innovative projects. Seeking opportunities to enhance my professional development within a dynamic, collaborative team environment.`,
+    linkedin: 'https://www.linkedin.com/in/kirollosrafik',
+    resumeFile: '/cv/Kirollos_Rafik_CV.pdf',
+    bio: "I'm a software engineer in Cairo, working on payment infrastructure and full-stack products. At Enza I build the Java services that connect payment systems to banks across card management, real-time payments and request-to-pay, along with the testing platform and tooling the team ships with. Since 2021 I've worked directly with clients as a freelance full-stack developer, building production apps for healthcare, hospitality and education with Node.js, React and SQL/NoSQL databases. I studied computer science and AI at Helwan University, where my final project was a GAN that generates missing MRI sequences. I work in French, English and Arabic, and I'm currently building kinz, an app for planning savings and tracking projected profit.",
   },
 
   // Navigation Links
@@ -31,64 +31,84 @@ const portfolioData = {
   skills: {
     languages: {
       title: 'Languages',
-      items: ['Python', 'JavaScript', 'TypeScript', 'PHP', 'Java', 'Scala'],
-    },
-    webDev: {
-      title: 'Web Development',
-      items: ['HTML', 'CSS', 'React.js', 'Node.js', 'Express.js'],
+      items: ['Java', 'Python', 'JavaScript', 'Scala', 'PHP', 'SQL'],
     },
     backend: {
       title: 'Backend',
-      items: ['FastAPI', 'Java Spring Boot', 'RESTful APIs'],
+      items: ['Spring Boot', 'FastAPI', 'Node.js', 'Express', 'REST APIs'],
+    },
+    frontend: {
+      title: 'Frontend',
+      items: ['React', 'Tailwind CSS', 'HTML5', 'CSS3'],
     },
     databases: {
       title: 'Databases',
-      items: ['MySQL', 'MongoDB', 'NoSQL'],
+      items: ['MySQL', 'MongoDB', 'Redis', 'SQLite', 'NoSQL'],
     },
     devops: {
       title: 'DevOps & Tools',
-      items: ['Docker', 'Microservices', 'Git'],
+      items: ['Docker', 'Microservices', 'Git', 'CI/CD', 'Linux', 'Jira'],
+    },
+    fintech: {
+      title: 'Fintech',
+      items: ['Card Systems (CMS)', 'RTP', 'Request-to-Pay'],
     },
     ai: {
       title: 'AI & ML',
-      items: ['GANs', 'TensorFlow', 'Squeeze Attention U-Net'],
+      items: ['TensorFlow', 'GANs', 'Squeeze-Attention U-Net'],
     },
-    testing: {
-        title: 'Testing',
-        items: ['JUnit5', 'Jest', 'Supertest'],
-    }
+    spokenLanguages: {
+      title: 'Spoken languages',
+      items: ['French (C2)', 'English', 'Arabic'],
+    },
   },
 
   // All skill names for the globe visualization
   allSkills: [
-    'Python', 'JavaScript', 'TypeScript', 'PHP', 'Java', 'Scala',
-    'HTML', 'CSS', 'React.js', 'Node.js', 'Express.js',
-    'FastAPI', 'Spring Boot', 'REST APIs',
-    'MySQL', 'MongoDB', 'Docker',
-    'Microservices', 'Git', 'TensorFlow',
-    'GANs', 'Linux', 'Tailwind CSS', 'Jest', 'JUnit5',
+    'Java', 'Python', 'JavaScript', 'Scala', 'PHP', 'SQL',
+    'Spring Boot', 'FastAPI', 'Node.js', 'Express', 'REST APIs',
+    'React', 'Tailwind CSS', 'HTML5', 'CSS3',
+    'MySQL', 'MongoDB', 'Redis', 'SQLite', 'NoSQL',
+    'Docker', 'Microservices', 'Git', 'CI/CD', 'Linux', 'Jira',
+    'Card Systems (CMS)', 'RTP', 'Request-to-Pay',
+    'TensorFlow', 'GANs', 'Squeeze-Attention U-Net',
+    'French (C2)', 'English', 'Arabic',
   ],
 
   // Experience
   experience: [
     {
-      company: 'Freelancer',
-      role: 'Full Stack Developer',
-      period: '2021 – Present',
+      company: 'Enza',
+      role: 'Software Integration & Implementation Specialist',
+      period: 'Dec 2025 - Present',
+      location: 'Cairo, Egypt',
       description: [
-        'A kids\' doctor system that automatically sends reminders for vaccination appointment times.',
-        'A reservation system and admin dashboard for a hotel.',
-        'A school system managing financial aspects and student data.',
+        'Developed Java integration services bridging payment systems with banking partners, covering Card Management Systems (CMS), Real-Time Payments (RTP) and Request-to-Pay (R2P) rails.',
+        "Engineered the company's first automated transaction testing platform, integrating core systems and enabling dynamic parameter configuration to speed up multi-platform test cycles.",
+        'Architected a standardized Java development framework with automated testing instructions, documentation generation, PR templates and Git versioning to streamline module creation across the team.',
+        'Configured issuer-side fraud and risk rules and ran complex SQL queries against production databases to extract operational metrics and resolve critical production issues.',
+        'Built internal AI plugins and automated workflow agents to streamline Jira issue lifecycles and speed up technical documentation retrieval.',
       ],
     },
     {
-      company: 'Vodafone (VOIS Explore Intern)',
-      role: 'Backend Engineer',
-      period: 'Aug 2023 – Sep 2023',
+      company: 'Independent Software Consultant / Freelance',
+      role: 'Full-Stack Software Engineer',
+      period: '2021 - Present',
+      location: 'Remote',
       description: [
-        'Participated in sessions on Agile methodologies and Scrum practices.',
-        'Shadowed teams in sprint planning, sprint review, and daily standups.',
-        'Collaborated on "Learning Hub" using Scrum framework and Spring Boot.',
+        'Architected and deployed production web applications for healthcare, hospitality and education clients using Node.js, React and relational/NoSQL databases.',
+        'Engineered an automated pediatric clinic system with SMS and WhatsApp vaccination reminders that cut missed appointments.',
+        'Developed a multi-tenant school operations platform handling student records and automated tuition accounting with role-based access control.',
+      ],
+    },
+    {
+      company: 'VOIS (Vodafone Intelligent Solutions)',
+      role: 'Backend Engineering Intern',
+      period: 'Aug 2023 - Sep 2023',
+      location: 'Cairo, Egypt',
+      description: [
+        'Engineered core modules of the "Learning Hub" collaborative platform with Java Spring Boot, SQLite and Hibernate in an Agile/Scrum team.',
+        'Authored standardized REST API documentation in OpenAPI/Swagger and wrote automated unit test suites with JUnit and Mockito to protect code coverage.',
       ],
     },
   ],
@@ -111,6 +131,14 @@ const portfolioData = {
 
   // Portfolio Projects (live / demo projects)
   portfolioProjects: [
+    {
+      title: 'kinz - Savings & Profit Planner',
+      description: 'Web app for planning monthly savings and tracking projected profit. Map salary, raises, one-off payouts and deposits, get profit compounded by exact days at your own annual rate, clone what-if scenarios, and share a plan with your partner in a private household.',
+      tech: ['React', 'Supabase'],
+      github: null,
+      live: 'https://kinz.kirollosrafik.dev',
+      featured: true,
+    },
     {
       title: 'Finance Tracker',
       description: 'Full-stack business finance management platform for freelancers and small businesses. Features client management, project tracking, payment recording, interactive timeline, and real-time dashboard analytics with visual charts.',

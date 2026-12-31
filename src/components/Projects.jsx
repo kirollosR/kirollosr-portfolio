@@ -4,6 +4,14 @@ import { useInView } from 'react-intersection-observer';
 import { FiGithub, FiExternalLink, FiFolder, FiGitCommit } from 'react-icons/fi';
 import portfolioData from '../data/portfolioData';
 
+const displayedRepoNames = [
+  'my-pixel-pet',
+  'kirollosr-portfolio',
+  'websiter-crawler',
+  'bookmark-api',
+  'user-activity-tracker',
+];
+
 const GITHUB_TOKEN = import.meta.env.VITE_GITHUB_TOKEN;
 const authHeaders = GITHUB_TOKEN
   ? { Authorization: `Bearer ${GITHUB_TOKEN}` }
@@ -19,15 +27,22 @@ const Projects = () => {
     const fetchRepos = async () => {
       try {
         const res = await fetch(
-          `https://api.github.com/users/${personal.githubUsername}/repos?sort=updated&per_page=6`,
+          `https://api.github.com/users/${personal.githubUsername}/repos?sort=updated&per_page=100`,
           { headers: authHeaders }
         );
         const repos = await res.json();
         if (!Array.isArray(repos)) return;
 
+        const displayedRepos = repos
+          .filter((repo) => displayedRepoNames.includes(repo.name))
+          .sort(
+            (a, b) =>
+              displayedRepoNames.indexOf(a.name) - displayedRepoNames.indexOf(b.name)
+          );
+
         // Fetch commit count for each repo (only commits by the current user)
         const reposWithCommits = await Promise.all(
-          repos.map(async (repo) => {
+          displayedRepos.map(async (repo) => {
             try {
               const commitsRes = await fetch(
                 `https://api.github.com/repos/${repo.full_name}/commits?author=${personal.githubUsername}&per_page=1`,

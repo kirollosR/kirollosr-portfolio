@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
-import { FiGithub, FiLinkedin, FiPhone, FiArrowDown } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiPhone, FiArrowDown, FiDownload } from 'react-icons/fi';
 import portfolioData from '../data/portfolioData';
 
 const Hero = () => {
@@ -100,6 +100,14 @@ const Hero = () => {
               </motion.a>
             ))}
           </div>
+
+          <a
+            href={personal.resumeFile}
+            download
+            className="inline-flex items-center gap-2 font-mono text-sm text-primary hover:text-secondary transition-colors no-underline mb-6"
+          >
+            <FiDownload size={16} /> Download CV
+          </a>
 
           <motion.button
             onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}

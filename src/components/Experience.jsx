@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FiBriefcase, FiCalendar, FiChevronRight } from 'react-icons/fi';
+import { FiBriefcase, FiCalendar, FiMapPin, FiChevronRight } from 'react-icons/fi';
 import portfolioData from '../data/portfolioData';
 
 const Experience = () => {
@@ -61,9 +61,15 @@ const Experience = () => {
                       <FiBriefcase className="text-primary flex-shrink-0" size={16} />
                       <span className="text-secondary font-medium text-sm sm:text-base">{exp.role}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-[#8899a6] text-xs sm:text-sm">
-                      <FiCalendar size={14} />
-                      {exp.period}
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[#8899a6] text-xs sm:text-sm">
+                      <span className="flex items-center gap-2">
+                        <FiCalendar size={14} />
+                        {exp.period}
+                      </span>
+                      <span className="flex items-center gap-2">
+                        <FiMapPin size={14} />
+                        {exp.location}
+                      </span>
                     </div>
                   </div>
                   <div className="space-y-2">

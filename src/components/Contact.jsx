@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FiSend, FiCheck, FiAlertCircle, FiFile, FiX } from 'react-icons/fi';
+import { FiSend, FiCheck, FiAlertCircle, FiFile, FiX, FiDownload } from 'react-icons/fi';
 import { SiTypescript } from 'react-icons/si';
 import emailjs from '@emailjs/browser';
 import portfolioData from '../data/portfolioData';
@@ -270,6 +270,14 @@ const Contact = () => {
             </form>
           </div>
         </motion.div>
+
+        <a
+          href={portfolioData.personal.resumeFile}
+          download
+          className="inline-flex items-center gap-2 mt-6 font-mono text-sm text-primary hover:text-secondary transition-colors no-underline"
+        >
+          <FiDownload size={16} /> Download CV
+        </a>
 
         {/* Closing bracket */}
         <motion.div
