@@ -1,8 +1,9 @@
 import process from 'node:process';
+import portfolioData from '../src/data/portfolioData.js';
 
 export default async function handler(req, res) {
   const { from, to } = req.query;
-  const username = process.env.GITHUB_USERNAME || 'kirollosrafik';
+  const username = portfolioData.personal.githubUsername;
   if (!from || !to) return res.status(400).json({ error: 'from and to are required' });
   const r = await fetch('https://api.github.com/graphql', {
     method: 'POST',
