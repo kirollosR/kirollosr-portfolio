@@ -4,69 +4,25 @@ import { useInView } from 'react-intersection-observer';
 import { FiGithub, FiExternalLink, FiFolder, FiGitCommit } from 'react-icons/fi';
 import portfolioData from '../data/portfolioData';
 
-const displayedRepoNames = [
-  'my-pixel-pet',
-  'kirollosr-portfolio',
-  'websiter-crawler',
-  'bookmark-api',
-  'user-activity-tracker',
-];
-
 const Projects = () => {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
   const [githubRepos, setGithubRepos] = useState([]);
-  const { portfolioProjects, personal } = portfolioData;
+  const { portfolioProjects } = portfolioData;
 
-  // Fetch GitHub repos with commit counts
   useEffect(() => {
     const fetchRepos = async () => {
       try {
-        const res = await fetch(
-          `https://api.github.com/users/${personal.githubUsername}/repos?sort=updated&per_page=100`
-        );
+        const res = await fetch('/api/repos');
+        if (!res.ok) return;
         const repos = await res.json();
         if (!Array.isArray(repos)) return;
-        const displayedRepos = repos
-          .filter((repo) => displayedRepoNames.includes(repo.name))
-          .sort(
-            (a, b) =>
-              displayedRepoNames.indexOf(a.name) - displayedRepoNames.indexOf(b.name)
-          );
-
-        // Fetch commit count for each repo (only commits by the current user)
-        const reposWithCommits = await Promise.all(
-          displayedRepos.map(async (repo) => {
-            try {
-              const commitsRes = await fetch(
-                `https://api.github.com/repos/${repo.full_name}/commits?author=${personal.githubUsername}&per_page=1`
-              );
-              // GitHub returns total count in Link header for paginated results
-              const linkHeader = commitsRes.headers.get('link');
-              let totalCommits = 0;
-              
-              if (linkHeader) {
-                // Parse the link header to get the last page number
-                const lastMatch = linkHeader.match(/&page=(\d+)>; rel="last"/);
-                totalCommits = lastMatch ? parseInt(lastMatch[1], 10) : 0;
-              } else {
-                // If no link header, check if there's at least one commit
-                const commits = await commitsRes.json();
-                totalCommits = Array.isArray(commits) && commits.length > 0 ? 1 : 0;
-              }
-              
-              return { ...repo, commitCount: totalCommits };
-            } catch {
-              return { ...repo, commitCount: 0 };
-            }
-          })
-        );
-        setGithubRepos(reposWithCommits);
+        setGithubRepos(repos);
       } catch {
         // silently fail
       }
     };
     fetchRepos();
-  }, [personal.githubUsername]);
+  }, []);
 
   const featured = portfolioProjects.filter((p) => p.featured);
   const other = portfolioProjects.filter((p) => !p.featured);
